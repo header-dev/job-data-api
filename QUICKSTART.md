@@ -1,11 +1,13 @@
-# Quick Start Guide
+# Quick Start Guide (Updated with Docker Instructions)
 
 ## Prerequisites
 
 Make sure you have installed:
-- ☕ Java 17 or higher
-- 📦 Maven or Gradle (or use provided wrapper)
-- 🔧 Your favorite IDE (IntelliJ IDEA, Eclipse, VS Code)
+
+* ☕ Java 17 or higher
+* 📦 Maven or Gradle (or use provided wrapper)
+* 🔧 Your favorite IDE (IntelliJ IDEA, Eclipse, VS Code)
+* 🐳 Docker (optional, for running via container)
 
 ## Step 1: Download or Clone
 
@@ -62,11 +64,66 @@ java -jar build/libs/job-data-api-1.0.0.jar
 1. Find `JobDataApiApplication.java`
 2. Right-click → Run
 
-## Step 4: Test the API
+---
+
+# 🐳 Step 4: Run with Docker (New Section)
+
+## 4.1 Build Docker Image
+
+```bash
+docker build -t job-data-api:1.0 .
+```
+
+Build with multiple tags:
+
+```bash
+docker build -t job-data-api:1.0 -t job-data-api:latest .
+```
+
+## 4.2 Run Docker Container
+
+### Basic run
+
+```bash
+docker run -p 8080:8080 job-data-api:1.0
+```
+
+### Recommended run (detached + auto-restart + container name)
+
+```bash
+docker run -d \
+  --name job-data-api \
+  --restart unless-stopped \
+  -p 8080:8080 \
+  job-data-api:1.0
+```
+
+## 4.3 Check Logs
+
+```bash
+docker logs -f job-data-api
+```
+
+## 4.4 Stop Container
+
+```bash
+docker stop job-data-api
+```
+
+## 4.5 Remove Container
+
+```bash
+docker rm job-data-api
+```
+
+---
+
+## Step 5: Test the API
 
 ### Using Browser
 
 Open your browser and visit:
+
 ```
 http://localhost:8080/api/v1/job_data
 ```
@@ -76,11 +133,12 @@ http://localhost:8080/api/v1/job_data
 ```bash
 # Get all job data
 curl http://localhost:8080/api/v1/job_data
+```
 
-# Filter by salary
+Filter examples:
+
+```bash
 curl "http://localhost:8080/api/v1/job_data?salary_gte=120000"
-
-# Get specific fields
 curl "http://localhost:8080/api/v1/job_data?fields=job_title,salary,gender"
 ```
 
@@ -91,82 +149,29 @@ curl "http://localhost:8080/api/v1/job_data?fields=job_title,salary,gender"
 3. Add query parameters as needed
 4. Click Send
 
-## Step 5: Run Tests
+---
+
+## Step 6: Run Tests
 
 ```bash
-# Run all tests
 ./gradlew test
-
-# Run tests with coverage report
 ./gradlew test jacocoTestReport
-
-# View test report
-open build/reports/tests/test/index.html
 ```
 
-## Quick API Examples
+Open test report:
 
-### 1. Get All Data
-```bash
-curl "http://localhost:8080/api/v1/job_data"
+```
+build/reports/tests/test/index.html
 ```
 
-### 2. Filter by Job Title
-```bash
-curl "http://localhost:8080/api/v1/job_data?job_title=engineer"
-```
-
-### 3. Filter by Salary Range
-```bash
-curl "http://localhost:8080/api/v1/job_data?salary_gte=100000&salary_lte=150000"
-```
-
-### 4. Filter by Gender
-```bash
-curl "http://localhost:8080/api/v1/job_data?gender=Male"
-```
-
-### 5. Sort by Salary (Descending)
-```bash
-curl "http://localhost:8080/api/v1/job_data?sort=salary&sort_type=DESC"
-```
-
-### 6. Get Specific Fields Only
-```bash
-curl "http://localhost:8080/api/v1/job_data?fields=job_title,salary,gender"
-```
-
-### 7. Complex Query
-```bash
-curl "http://localhost:8080/api/v1/job_data?job_title=developer&salary_gte=120000&sort=salary&sort_type=DESC&fields=job_title,employer,salary"
-```
-
-## Expected Output
-
-```json
-[
-  {
-    "timestamp": "3/21/2016 12:54:49",
-    "employer": "Tech Corp",
-    "location": "San Francisco, CA",
-    "job_title": "Software Developer",
-    "years_at_employer": "5",
-    "years_of_experience": "10",
-    "salary": 120000,
-    "signing_bonus": "5000",
-    "annual_bonus": "10000",
-    "annual_stock_value_bonus": "5000 shares",
-    "gender": "Male",
-    "additional_comments": ""
-  }
-]
-```
+---
 
 ## Troubleshooting
 
 ### Port 8080 already in use
 
 Change the port in `application.yml`:
+
 ```yaml
 server:
   port: 8081
@@ -174,26 +179,25 @@ server:
 
 ### Java version error
 
-Check your Java version:
+Check Java version:
+
 ```bash
 java -version
 ```
 
-Make sure it's Java 17 or higher.
-
 ### Build fails
 
-Clean and rebuild:
 ```bash
 ./gradlew clean build --refresh-dependencies
 ```
 
 ### Tests fail
 
-Run tests with more details:
 ```bash
 ./gradlew test --info
 ```
+
+---
 
 ## Project Structure
 
@@ -215,20 +219,13 @@ job-data-api/
 └── API_EXAMPLES.md
 ```
 
+---
+
 ## Next Steps
 
-1. 📖 Read [README.md](README.md) for full documentation
-2. 🏗️ Read [ARCHITECTURE.md](ARCHITECTURE.md) to understand Clean Architecture
-3. 📝 Read [API_EXAMPLES.md](API_EXAMPLES.md) for more API examples
-4. 🧪 Run tests: `./gradlew test`
-5. 📊 Check test coverage: Open `build/reports/tests/test/index.html`
+* Read README.md for full documentation
+* Check ARCHITECTURE.md for Clean Architecture details
+* Explore more examples in API_EXAMPLES.md
+* Run tests with coverage
 
-## Need Help?
-
-- Check the logs in console for errors
-- Review the test cases for usage examples
-- Refer to API_EXAMPLES.md for detailed API documentation
-
-## Happy Testing! 🎉
-
-The API is now ready to use. Try the examples above and explore the Clean Architecture implementation.
+## Happy Coding & Dockerizing! 🎉
