@@ -1,0 +1,26 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+spring:
+  application:
+    name: job-data-api
+  jackson:
+    default-property-inclusion: non_null
+    serialization:
+      indent_output: true
+
+# Job data configuration
+job:
+  data:
+    file:
+      path: classpath:salary_survey.json
+
+# Logging configuration
+logging:
+  level:
+    com.atait.jobdata: DEBUG
+    org.springframework.web: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
