@@ -103,8 +103,8 @@ Query job data with optional filters and sorting.
 |-----------|------|-------------|---------|
 | `fields` | String | Comma-separated list of fields to return | `job_title,salary,gender` |
 | `job_title` | String | Filter by job title (case-insensitive, contains) | `engineer` |
-| `salary[gte]` | Number | Minimum salary (greater than or equal) | `120000` |
-| `salary[lte]` | Number | Maximum salary (less than or equal) | `150000` |
+| `salary_gte` | Number | Minimum salary (greater than or equal) | `120000` |
+| `salary_lte` | Number | Maximum salary (less than or equal) | `150000` |
 | `gender` | String | Filter by gender (case-insensitive, exact match) | `Male` |
 | `employer` | String | Filter by employer (case-insensitive, contains) | `Tech` |
 | `location` | String | Filter by location (case-insensitive, contains) | `San Francisco` |
@@ -141,7 +141,7 @@ curl "http://localhost:8080/api/v1/job_data"
 
 #### 2. Filter by minimum salary
 ```bash
-curl "http://localhost:8080/api/v1/job_data?salary[gte]=120000"
+curl "http://localhost:8080/api/v1/job_data?salary_gte=120000"
 ```
 
 #### 3. Get specific fields only
@@ -156,7 +156,7 @@ curl "http://localhost:8080/api/v1/job_data?sort=job_title&sort_type=DESC"
 
 #### 5. Complex query with multiple filters
 ```bash
-curl "http://localhost:8080/api/v1/job_data?job_title=engineer&gender=male&salary[gte]=100000&sort=salary&sort_type=DESC"
+curl "http://localhost:8080/api/v1/job_data?job_title=engineer&gender=male&salary_gte=100000&sort=salary&sort_type=DESC"
 ```
 
 #### 6. Filter by location and employer
@@ -166,7 +166,7 @@ curl "http://localhost:8080/api/v1/job_data?location=San%20Francisco&employer=Te
 
 #### 7. Salary range filter
 ```bash
-curl "http://localhost:8080/api/v1/job_data?salary[gte]=100000&salary[lte]=150000"
+curl "http://localhost:8080/api/v1/job_data?salary_gte=100000&salary_lte=150000"
 ```
 
 #### 8. Field selection with filters

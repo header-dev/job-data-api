@@ -35,8 +35,8 @@ public class JobDataController {
      * Supported query parameters:
      * - fields: Comma-separated list of fields to return (e.g., fields=job_title,salary,gender)
      * - job_title: Filter by job title (contains, case-insensitive)
-     * - salary[gte] or salary_gte: Filter by minimum salary (greater than or equal)
-     * - salary[lte] or salary_lte: Filter by maximum salary (less than or equal)
+     * - salary_gte or salary_gte: Filter by minimum salary (greater than or equal)
+     * - salary_lte or salary_lte: Filter by maximum salary (less than or equal)
      * - gender: Filter by gender (exact match, case-insensitive)
      * - employer: Filter by employer (contains, case-insensitive)
      * - location: Filter by location (contains, case-insensitive)

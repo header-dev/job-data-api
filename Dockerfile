@@ -1,5 +1,5 @@
 # Multi-stage build
-FROM gradle:8.11-jdk17 AS build
+FROM gradle:8.11-jdk21 AS build
 
 WORKDIR /app
 
@@ -14,7 +14,7 @@ COPY src ./src
 RUN gradle clean build -x test --no-daemon
 
 # Runtime stage
-FROM openjdk:17-jdk-slim
+FROM openjdk:21-ea-21-jdk-slim-buster
 
 WORKDIR /app
 

@@ -78,7 +78,7 @@ http://localhost:8080/api/v1/job_data
 curl http://localhost:8080/api/v1/job_data
 
 # Filter by salary
-curl "http://localhost:8080/api/v1/job_data?salary[gte]=120000"
+curl "http://localhost:8080/api/v1/job_data?salary_gte=120000"
 
 # Get specific fields
 curl "http://localhost:8080/api/v1/job_data?fields=job_title,salary,gender"
@@ -118,7 +118,7 @@ curl "http://localhost:8080/api/v1/job_data?job_title=engineer"
 
 ### 3. Filter by Salary Range
 ```bash
-curl "http://localhost:8080/api/v1/job_data?salary[gte]=100000&salary[lte]=150000"
+curl "http://localhost:8080/api/v1/job_data?salary_gte=100000&salary_lte=150000"
 ```
 
 ### 4. Filter by Gender
@@ -138,7 +138,7 @@ curl "http://localhost:8080/api/v1/job_data?fields=job_title,salary,gender"
 
 ### 7. Complex Query
 ```bash
-curl "http://localhost:8080/api/v1/job_data?job_title=developer&salary[gte]=120000&sort=salary&sort_type=DESC&fields=job_title,employer,salary"
+curl "http://localhost:8080/api/v1/job_data?job_title=developer&salary_gte=120000&sort=salary&sort_type=DESC&fields=job_title,employer,salary"
 ```
 
 ## Expected Output

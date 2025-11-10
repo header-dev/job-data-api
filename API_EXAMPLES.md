@@ -43,13 +43,13 @@ curl -X GET "http://localhost:8080/api/v1/job_data?job_title=engineer" \
 
 ### Filter by Minimum Salary
 ```bash
-curl -X GET "http://localhost:8080/api/v1/job_data?salary[gte]=120000" \
+curl -X GET "http://localhost:8080/api/v1/job_data?salary_gte=120000" \
   -H "Accept: application/json"
 ```
 
 ### Filter by Salary Range
 ```bash
-curl -X GET "http://localhost:8080/api/v1/job_data?salary[gte]=100000&salary[lte]=150000" \
+curl -X GET "http://localhost:8080/api/v1/job_data?salary_gte=100000&salary_lte=150000" \
   -H "Accept: application/json"
 ```
 
@@ -138,7 +138,7 @@ curl -X GET "http://localhost:8080/api/v1/job_data?gender=Male&fields=job_title,
 
 ### Multiple Filters + Sort + Field Selection
 ```bash
-curl -X GET "http://localhost:8080/api/v1/job_data?job_title=engineer&gender=male&salary[gte]=100000&sort=salary&sort_type=DESC&fields=job_title,employer,salary,gender" \
+curl -X GET "http://localhost:8080/api/v1/job_data?job_title=engineer&gender=male&salary_gte=100000&sort=salary&sort_type=DESC&fields=job_title,employer,salary,gender" \
   -H "Accept: application/json"
 ```
 
@@ -162,7 +162,7 @@ curl -X GET "http://localhost:8080/api/v1/job_data?job_title=engineer&gender=mal
 
 ### Complex Query Example
 ```bash
-curl -X GET "http://localhost:8080/api/v1/job_data?location=CA&salary[gte]=80000&salary[lte]=150000&sort=salary&sort_type=DESC&fields=job_title,employer,location,salary" \
+curl -X GET "http://localhost:8080/api/v1/job_data?location=CA&salary_gte=80000&salary_lte=150000&sort=salary&sort_type=DESC&fields=job_title,employer,location,salary" \
   -H "Accept: application/json"
 ```
 
@@ -197,10 +197,10 @@ curl -X GET "http://localhost:8080/api/v1/job_data?location=CA&salary[gte]=80000
       "request": {
         "method": "GET",
         "url": {
-          "raw": "http://localhost:8080/api/v1/job_data?salary[gte]=120000",
+          "raw": "http://localhost:8080/api/v1/job_data?salary_gte=120000",
           "query": [
             {
-              "key": "salary[gte]",
+              "key": "salary_gte",
               "value": "120000"
             }
           ]
@@ -233,7 +233,7 @@ curl -X GET "http://localhost:8080/api/v1/job_data?location=CA&salary[gte]=80000
 http GET localhost:8080/api/v1/job_data
 
 # Filter by salary
-http GET localhost:8080/api/v1/job_data salary[gte]==120000
+http GET localhost:8080/api/v1/job_data salary_gte==120000
 
 # Sparse fields
 http GET localhost:8080/api/v1/job_data fields==job_title,salary,gender
@@ -242,7 +242,7 @@ http GET localhost:8080/api/v1/job_data fields==job_title,salary,gender
 http GET localhost:8080/api/v1/job_data \
   job_title==engineer \
   gender==male \
-  salary[gte]==100000 \
+  salary_gte==100000 \
   sort==salary \
   sort_type==DESC
 ```
@@ -276,12 +276,12 @@ http GET localhost:8080/api/v1/job_data \
 
 ### Invalid Parameter
 ```bash
-curl -X GET "http://localhost:8080/api/v1/job_data?salary[gte]=invalid"
+curl -X GET "http://localhost:8080/api/v1/job_data?salary_gte=invalid"
 ```
 
 ### Empty Result
 ```bash
-curl -X GET "http://localhost:8080/api/v1/job_data?salary[gte]=9999999"
+curl -X GET "http://localhost:8080/api/v1/job_data?salary_gte=9999999"
 ```
 
 **Response:**

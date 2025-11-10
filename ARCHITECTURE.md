@@ -227,7 +227,7 @@ public class JobDataController {
 ### Example Request
 
 ```
-GET /api/v1/job_data?salary[gte]=120000&sort=salary&sort_type=DESC
+GET /api/v1/job_data?salary_gte=120000&sort=salary&sort_type=DESC
 
 Controller receives request
   ↓

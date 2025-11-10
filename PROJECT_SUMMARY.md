@@ -172,8 +172,8 @@ GET /api/v1/job_data
 |-----------|------|-------------|
 | `fields` | String | Comma-separated field names |
 | `job_title` | String | Filter by job title |
-| `salary[gte]` | Number | Minimum salary |
-| `salary[lte]` | Number | Maximum salary |
+| `salary_gte` | Number | Minimum salary |
+| `salary_lte` | Number | Maximum salary |
 | `gender` | String | Filter by gender |
 | `employer` | String | Filter by employer |
 | `location` | String | Filter by location |

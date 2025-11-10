@@ -102,8 +102,8 @@ GET /api/v1/job_data
 |-----------|-------------|---------|
 | `fields` | Select specific fields | `job_title,salary,gender` |
 | `job_title` | Filter by job title | `engineer` |
-| `salary[gte]` | Minimum salary | `120000` |
-| `salary[lte]` | Maximum salary | `150000` |
+| `salary_gte` | Minimum salary | `120000` |
+| `salary_lte` | Maximum salary | `150000` |
 | `gender` | Filter by gender | `Male` |
 | `employer` | Filter by employer | `Tech` |
 | `location` | Filter by location | `San Francisco` |
@@ -119,7 +119,7 @@ curl "http://localhost:8080/api/v1/job_data"
 
 ### Filter by salary
 ```bash
-curl "http://localhost:8080/api/v1/job_data?salary[gte]=120000"
+curl "http://localhost:8080/api/v1/job_data?salary_gte=120000"
 ```
 
 ### Get specific fields
@@ -134,7 +134,7 @@ curl "http://localhost:8080/api/v1/job_data?sort=salary&sort_type=DESC"
 
 ### Complex query
 ```bash
-curl "http://localhost:8080/api/v1/job_data?job_title=engineer&gender=male&salary[gte]=100000&sort=salary&sort_type=DESC"
+curl "http://localhost:8080/api/v1/job_data?job_title=engineer&gender=male&salary_gte=100000&sort=salary&sort_type=DESC"
 ```
 
 ## 🧪 Testing
