@@ -5,6 +5,14 @@ import com.atait.jobdata.application.mapper.JobDataMapper;
 import com.atait.jobdata.domain.entity.JobData;
 import com.atait.jobdata.domain.entity.JobDataFilter;
 import com.atait.jobdata.domain.usecase.GetJobDataUseCase;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.media.ArraySchema;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
@@ -23,43 +31,96 @@ import java.util.stream.Collectors;
 @RestController
 @RequestMapping("/api/v1")
 @RequiredArgsConstructor
+@Tag(name = "Job Data", description = "APIs for querying job salary survey data with filtering, sorting, and field selection")
 public class JobDataController {
 
     private final GetJobDataUseCase getJobDataUseCase;
     private final JobDataMapper jobDataMapper;
 
-    /**
-     * GET /api/v1/job_data
-     * Query job data with optional filters
-     *
-     * Supported query parameters:
-     * - fields: Comma-separated list of fields to return (e.g., fields=job_title,salary,gender)
-     * - job_title: Filter by job title (contains, case-insensitive)
-     * - salary_gte or salary_gte: Filter by minimum salary (greater than or equal)
-     * - salary_lte or salary_lte: Filter by maximum salary (less than or equal)
-     * - gender: Filter by gender (exact match, case-insensitive)
-     * - employer: Filter by employer (contains, case-insensitive)
-     * - location: Filter by location (contains, case-insensitive)
-     * - sort: Field to sort by (job_title, salary, gender, employer, location)
-     * - sort_type: Sort direction (ASC or DESC, default: ASC)
-     *
-     * Examples:
-     * - /api/v1/job_data
-     * - /api/v1/job_data?salary_gte=120000
-     * - /api/v1/job_data?fields=job_title,gender,salary
-     * - /api/v1/job_data?sort=job_title&sort_type=DESC
-     * - /api/v1/job_data?job_title=engineer&gender=male&salary_gte=100000&sort=salary&sort_type=DESC
-     */
+    @Operation(
+            summary = "Query job salary data",
+            description = "Retrieve job salary survey data with optional filtering, field selection, and sorting. " +
+                    "Supports filtering by job title, salary range, gender, employer, and location. " +
+                    "Returns 3,777+ records from industry salary survey."
+    )
+    @ApiResponses(value = {
+            @ApiResponse(
+                    responseCode = "200",
+                    description = "Successfully retrieved job data",
+                    content = @Content(
+                            mediaType = "application/json",
+                            array = @ArraySchema(schema = @Schema(implementation = JobDataResponse.class))
+                    )
+            ),
+            @ApiResponse(
+                    responseCode = "400",
+                    description = "Invalid request parameters (e.g., invalid salary format)",
+                    content = @Content
+            ),
+            @ApiResponse(
+                    responseCode = "500",
+                    description = "Internal server error",
+                    content = @Content
+            )
+    })
     @GetMapping("/job_data")
     public ResponseEntity<List<JobDataResponse>> getJobData(
+            @Parameter(
+                    description = "Comma-separated list of fields to return. Returns only specified fields to reduce payload size.",
+                    example = "job_title,salary,gender",
+                    schema = @Schema(type = "string")
+            )
             @RequestParam(required = false) String fields,
+
+            @Parameter(
+                    description = "Filter by job title (case-insensitive, partial match)",
+                    example = "engineer"
+            )
             @RequestParam(name = "job_title", required = false) String jobTitle,
+
+            @Parameter(
+                    description = "Minimum salary filter (greater than or equal)",
+                    example = "120000"
+            )
             @RequestParam(name = "salary_gte", required = false) BigDecimal salaryGte,
+
+            @Parameter(
+                    description = "Maximum salary filter (less than or equal)",
+                    example = "150000"
+            )
             @RequestParam(name = "salary_lte", required = false) BigDecimal salaryLte,
+
+            @Parameter(
+                    description = "Filter by gender (case-insensitive, exact match)",
+                    example = "Male",
+                    schema = @Schema(allowableValues = {"Male", "Female"})
+            )
             @RequestParam(required = false) String gender,
+
+            @Parameter(
+                    description = "Filter by employer name (case-insensitive, partial match)",
+                    example = "Tech"
+            )
             @RequestParam(required = false) String employer,
+
+            @Parameter(
+                    description = "Filter by location (case-insensitive, partial match)",
+                    example = "San Francisco"
+            )
             @RequestParam(required = false) String location,
+
+            @Parameter(
+                    description = "Field name to sort results by",
+                    example = "salary",
+                    schema = @Schema(allowableValues = {"job_title", "salary", "gender", "employer", "location"})
+            )
             @RequestParam(required = false) String sort,
+
+            @Parameter(
+                    description = "Sort direction (ascending or descending)",
+                    example = "DESC",
+                    schema = @Schema(allowableValues = {"ASC", "DESC"}, defaultValue = "ASC")
+            )
             @RequestParam(name = "sort_type", required = false, defaultValue = "ASC") String sortType
     ) {
         log.info("GET /api/v1/job_data - fields: {}, jobTitle: {}, salaryGte: {}, salaryLte: {}, gender: {}, employer: {}, location: {}, sort: {}, sortType: {}",
